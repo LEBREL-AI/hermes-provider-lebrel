@@ -1,0 +1,11 @@
+name: lebrel
+kind: model-provider
+version: 1.0.0
+description: Lebrel model provider (OpenAI-compatible Chat Completions) with live catalog discovery, per-lab reasoning controls and per-model capability metadata
+author: Lebrel AI
+requires_hermes: ">=0.23.0"
+requires_env:
+  - name: LEBREL_API_KEY
+    description: Lebrel API key
+    secret: true
+    url: https://lebrel.ai/dashboard#keys
