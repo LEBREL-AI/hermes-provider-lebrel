@@ -35,7 +35,7 @@ USER_AGENT = f"hermes-provider-lebrel/{VERSION}"
 # DeepSeek's own default for V4.1 Flash and what Lebrel's Hermes guide sets.
 STEP_OUTPUT_TOKENS = 32_768
 
-# The public catalog on 26 November 2026, Lebrel's own edition first. Shown
+# The public catalog on 22 December 2026, Lebrel's own edition first. Shown
 # only when the live catalog cannot be reached.
 FALLBACK_MODELS: tuple[str, ...] = (
     "lebrel/deepseek-v4.1-flash-uncensored",
@@ -48,6 +48,7 @@ FALLBACK_MODELS: tuple[str, ...] = (
     "qwen/qwen4-max",
     "z-ai/glm-5.3",
     "z-ai/glm-5.3-flash",
+    "z-ai/glm-5.4",
 )
 
 
@@ -73,6 +74,7 @@ MODEL_CAPABILITIES: dict[str, dict[str, Any]] = {
     "qwen/qwen4-max": _capabilities(1_000_000, vision=True),
     "z-ai/glm-5.3": _capabilities(1_048_576, vision=False),
     "z-ai/glm-5.3-flash": _capabilities(1_048_576, vision=False),
+    "z-ai/glm-5.4": _capabilities(1_048_576, vision=True),
 }
 
 # Hermes's reasoning-effort ladder, weakest first ("none" switches reasoning off).

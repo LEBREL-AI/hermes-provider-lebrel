@@ -137,6 +137,7 @@ class RegistrationTests(unittest.TestCase):
                 "qwen/qwen4-max",
                 "z-ai/glm-5.3",
                 "z-ai/glm-5.3-flash",
+                "z-ai/glm-5.4",
             ),
         )
 
@@ -156,6 +157,8 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(caps["qwen/qwen4-max"]["context_window"], 1_000_000)
         self.assertFalse(caps["deepseek/deepseek-v4-pro"]["supports_vision"])
         self.assertFalse(caps["z-ai/glm-5.3"]["supports_vision"])
+        self.assertEqual(caps["z-ai/glm-5.4"]["context_window"], 1_048_576)
+        self.assertTrue(caps["z-ai/glm-5.4"]["supports_vision"])
         self.assertTrue(caps["moonshotai/kimi-k3"]["supports_vision"])
         self.assertEqual(PROFILE.get_model_context_length("QWEN/qwen3.8-flash"), 1_000_000)
         self.assertIsNone(PROFILE.get_model_context_length("lab/unknown-model"))
@@ -282,6 +285,7 @@ class ReasoningTests(unittest.TestCase):
         expected = {
             "deepseek/deepseek-v4.1-flash": ("none", "low", "high", "max"),
             "z-ai/glm-5.3-flash": ("low", "high", "max"),
+            "z-ai/glm-5.4": ("low", "high", "max"),
             "moonshotai/kimi-k3": ("low", "high", "max"),
             "qwen/qwen3.8-flash": ("none", "high"),
             "qwen/qwen4-max": ("none", "low", "high", "xhigh"),
