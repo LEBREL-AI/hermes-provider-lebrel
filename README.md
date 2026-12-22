@@ -30,7 +30,7 @@ Lebrel's [docs](https://lebrel.ai/docs) cover the API itself.
 - Fills the `/model` picker from Lebrel's public catalog,
   `GET https://attested.lebrel.ai/v1/models`, Lebrel's editions first. The list
   is cached in memory until `/model --refresh`; when the catalog cannot be
-  reached, the picker offers the ten models below.
+  reached, the picker offers the eleven models below.
 - Declares each model's context window, image input and tool calling, so Hermes
   compacts long sessions at the right point.
 - Caps each step's output at 32,768 tokens when you set no `max_tokens`. Lebrel
@@ -56,6 +56,7 @@ Lebrel's [docs](https://lebrel.ai/docs) cover the API itself.
 | `qwen/qwen4-max` | 1,000,000 | yes | `none`, `low`, `high`, `xhigh` |
 | `z-ai/glm-5.3` | 1,048,576 | no | `low`, `high`, `max` (always reasons) |
 | `z-ai/glm-5.3-flash` | 1,048,576 | no | `low`, `high`, `max` (always reasons) |
+| `z-ai/glm-5.4` | 1,048,576 | yes | `low`, `high`, `max` (always reasons) |
 
 A level a model lacks is lowered to the nearest one below it (never raised).
 `none` on a model that always reasons asks for its lowest level.
